@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "599902423252",
+    "firebase_url": "https://mental-awareness-e5378-default-rtdb.firebaseio.com",
+    "project_id": "mental-awareness-e5378",
+    "storage_bucket": "mental-awareness-e5378.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599902423252:android:ee860c548e184f64cc1341",
+        "android_client_info": {
+          "package_name": "com.example.mentalawareness"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQvm_26siZOuNw87lvoUnqYqLv8KPtELM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
