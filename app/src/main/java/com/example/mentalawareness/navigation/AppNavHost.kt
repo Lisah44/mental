@@ -1,5 +1,6 @@
 package com.example.mentalawareness.navigation
-
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mentalawareness.viewmodel.AppViewModel
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -10,6 +11,7 @@ import com.example.mentalawareness.ui.theme.screens.*
 
 @Composable
 fun AppNavHost(
+    val appViewModel: AppViewModel = viewModel()
     navController: NavHostController = rememberNavController(),
     startDestination: String = Routes.REGISTER
 ) {
@@ -75,16 +77,12 @@ fun AppNavHost(
         }
 
         // MOOD TRACKER
-        composable(Routes.MOODTRACKER) {
-            MoodTrackerScreen(
-                navController = navController,
-                onSaveMood = { mood, note ->
-
-                    // save mood here (later repository)
-                    navController.popBackStack()
-                }
-                )
-        }
+composable(Routes.MOODTRACKER) {
+    MoodTrackerScreen(
+        navController = navController,
+        viewModel = appViewModel
+    )
+}
 
         // HISTORY
         composable(Routes.HISTORY) {
