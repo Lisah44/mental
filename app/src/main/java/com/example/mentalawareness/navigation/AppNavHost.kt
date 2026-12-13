@@ -24,12 +24,14 @@ fun AppNavHost(
         startDestination = startDestination
     ) {
 
+        // SPLASH
         composable(Routes.SPLASH) {
             SplashScreen(
                 navController = navController
             )
         }
 
+        // LOGIN
         composable(Routes.LOGIN) {
             LoginScreen(
                 onLoginSuccess = {
@@ -41,6 +43,7 @@ fun AppNavHost(
             )
         }
 
+        // REGISTER
         composable(Routes.REGISTER) {
             RegisterScreen(
                 onRegisterSuccess = {
@@ -52,6 +55,7 @@ fun AppNavHost(
             )
         }
 
+        // USER TYPE
         composable(Routes.USER_TYPE) {
             UserTypeSelectionScreen(
                 onContinue = { userType ->
@@ -60,6 +64,7 @@ fun AppNavHost(
             )
         }
 
+        // HOME
         composable("${Routes.HOME}/{userType}") { backStackEntry ->
 
             val userType =
@@ -67,21 +72,30 @@ fun AppNavHost(
 
             HomeScreen(
                 userType = userType,
+
                 onNavigateToMoodTracker = {
                     navController.navigate(Routes.MOODTRACKER)
                 },
+
                 onNavigateToJournal = {
                     navController.navigate(Routes.JOURNAL)
                 },
+
                 onNavigateToResources = {
                     navController.navigate(Routes.RESOURCES)
                 },
+
                 onNavigateToHistory = {
                     navController.navigate(Routes.HISTORY)
+                },
+
+                onNavigateToSettings = {
+                    navController.navigate(Routes.SETTINGS)
                 }
             )
         }
 
+        // MOOD TRACKER
         composable(Routes.MOODTRACKER) {
             MoodTrackerScreen(
                 navController = navController,
@@ -89,25 +103,35 @@ fun AppNavHost(
             )
         }
 
+        // MOOD HISTORY
         composable(Routes.HISTORY) {
             MoodHistoryScreen()
         }
 
+        // JOURNAL
         composable(Routes.JOURNAL) {
             JournalScreen(
-                onBack = { navController.popBackStack() }
+                onBack = {
+                    navController.popBackStack()
+                }
             )
         }
 
+        // RESOURCES
         composable(Routes.RESOURCES) {
             ResourcesScreen(
-                onBack = { navController.popBackStack() }
+                onBack = {
+                    navController.popBackStack()
+                }
             )
         }
 
+        // SETTINGS
         composable(Routes.SETTINGS) {
             SettingsScreen(
-                onBack = { navController.popBackStack() }
+                onBack = {
+                    navController.popBackStack()
+                }
             )
         }
     }
