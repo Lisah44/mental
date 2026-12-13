@@ -1,6 +1,6 @@
 
 package com.example.mentalawareness.ui.theme
-
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
