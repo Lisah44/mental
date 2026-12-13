@@ -10,11 +10,12 @@ import androidx.navigation.compose.rememberNavController
 
 import com.example.mentalawareness.viewmodel.AppViewModel
 import com.example.mentalawareness.ui.theme.screens.*
+import com.example.mentalawareness.ui.theme.screen.SplashScreen
 
 @Composable
 fun AppNavHost(
     navController: NavHostController = rememberNavController(),
-    startDestination: String = Routes.REGISTER
+    startDestination: String = Routes.SPLASH
 ) {
     val appViewModel: AppViewModel = viewModel()
 
@@ -22,6 +23,13 @@ fun AppNavHost(
         navController = navController,
         startDestination = startDestination
     ) {
+
+        // SPLASH SCREEN
+        composable(Routes.SPLASH) {
+            SplashScreen(
+                navController = navController
+            )
+        }
 
         // LOGIN SCREEN
         composable(Routes.LOGIN) {
@@ -68,10 +76,10 @@ fun AppNavHost(
                     navController.navigate(Routes.MOODTRACKER)
                 },
                 onNavigateToJournal = {
-                    // Journal navigation will be added
+                    navController.navigate(Routes.JOURNAL)
                 },
                 onNavigateToResources = {
-                    // Resources navigation will be added
+                    navController.navigate(Routes.RESOURCES)
                 },
                 onNavigateToHistory = {
                     navController.navigate(Routes.HISTORY)
@@ -79,7 +87,7 @@ fun AppNavHost(
             )
         }
 
-        // MOOD TRACKER SCREEN
+        // MOOD TRACKER
         composable(Routes.MOODTRACKER) {
             MoodTrackerScreen(
                 navController = navController,
@@ -87,7 +95,7 @@ fun AppNavHost(
             )
         }
 
-        // MOOD HISTORY SCREEN
+        // MOOD HISTORY
         composable(Routes.HISTORY) {
             MoodHistoryScreen()
         }
