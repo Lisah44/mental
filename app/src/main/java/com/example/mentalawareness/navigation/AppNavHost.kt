@@ -1,30 +1,31 @@
+
 package com.example.mentalawareness.navigation
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.mentalawareness.viewmodel.AppViewModel
+
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 
+import com.example.mentalawareness.viewmodel.AppViewModel
 import com.example.mentalawareness.ui.theme.screens.*
 
 @Composable
 fun AppNavHost(
-    val appViewModel: AppViewModel = viewModel()
     navController: NavHostController = rememberNavController(),
     startDestination: String = Routes.REGISTER
 ) {
+    val appViewModel: AppViewModel = viewModel()
 
     NavHost(
         navController = navController,
-        startDestination = Routes.LOGIN
+        startDestination = startDestination
     ) {
 
-        // LOGIN
+        // LOGIN SCREEN
         composable(Routes.LOGIN) {
             LoginScreen(
-                navController = navController,
                 onLoginSuccess = {
                     navController.navigate(Routes.USER_TYPE)
                 },
@@ -34,7 +35,7 @@ fun AppNavHost(
             )
         }
 
-        // REGISTER
+        // REGISTER SCREEN
         composable(Routes.REGISTER) {
             RegisterScreen(
                 onRegisterSuccess = {
@@ -46,9 +47,7 @@ fun AppNavHost(
             )
         }
 
-
-
-        // USER TYPE
+        // USER TYPE SELECTION
         composable(Routes.USER_TYPE) {
             UserTypeSelectionScreen(
                 onContinue = { userType ->
@@ -57,34 +56,38 @@ fun AppNavHost(
             )
         }
 
-        // HOME (PERSONALIZED)
+        // PERSONALIZED HOME SCREEN
         composable("${Routes.HOME}/{userType}") { backStackEntry ->
 
             val userType =
-                backStackEntry.arguments?.getString("userType") ?: "TEEN"
+                backStackEntry.arguments?.getString("userType") ?: "teen"
 
             HomeScreen(
                 userType = userType,
                 onNavigateToMoodTracker = {
                     navController.navigate(Routes.MOODTRACKER)
                 },
-                onNavigateToJournal = { },
-                onNavigateToResources = { },
+                onNavigateToJournal = {
+                    // Journal navigation will be added
+                },
+                onNavigateToResources = {
+                    // Resources navigation will be added
+                },
                 onNavigateToHistory = {
                     navController.navigate(Routes.HISTORY)
                 }
             )
         }
 
-        // MOOD TRACKER
-composable(Routes.MOODTRACKER) {
-    MoodTrackerScreen(
-        navController = navController,
-        viewModel = appViewModel
-    )
-}
+        // MOOD TRACKER SCREEN
+        composable(Routes.MOODTRACKER) {
+            MoodTrackerScreen(
+                navController = navController,
+                viewModel = appViewModel
+            )
+        }
 
-        // HISTORY
+        // MOOD HISTORY SCREEN
         composable(Routes.HISTORY) {
             MoodHistoryScreen()
         }
