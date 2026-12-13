@@ -24,14 +24,12 @@ fun AppNavHost(
         startDestination = startDestination
     ) {
 
-        // SPLASH SCREEN
         composable(Routes.SPLASH) {
             SplashScreen(
                 navController = navController
             )
         }
 
-        // LOGIN SCREEN
         composable(Routes.LOGIN) {
             LoginScreen(
                 onLoginSuccess = {
@@ -43,7 +41,6 @@ fun AppNavHost(
             )
         }
 
-        // REGISTER SCREEN
         composable(Routes.REGISTER) {
             RegisterScreen(
                 onRegisterSuccess = {
@@ -55,7 +52,6 @@ fun AppNavHost(
             )
         }
 
-        // USER TYPE SELECTION
         composable(Routes.USER_TYPE) {
             UserTypeSelectionScreen(
                 onContinue = { userType ->
@@ -64,7 +60,6 @@ fun AppNavHost(
             )
         }
 
-        // PERSONALIZED HOME SCREEN
         composable("${Routes.HOME}/{userType}") { backStackEntry ->
 
             val userType =
@@ -87,7 +82,6 @@ fun AppNavHost(
             )
         }
 
-        // MOOD TRACKER
         composable(Routes.MOODTRACKER) {
             MoodTrackerScreen(
                 navController = navController,
@@ -95,9 +89,26 @@ fun AppNavHost(
             )
         }
 
-        // MOOD HISTORY
         composable(Routes.HISTORY) {
             MoodHistoryScreen()
+        }
+
+        composable(Routes.JOURNAL) {
+            JournalScreen(
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Routes.RESOURCES) {
+            ResourcesScreen(
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Routes.SETTINGS) {
+            SettingsScreen(
+                onBack = { navController.popBackStack() }
+            )
         }
     }
 }
