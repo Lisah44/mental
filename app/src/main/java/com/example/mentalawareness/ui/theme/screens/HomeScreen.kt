@@ -32,10 +32,7 @@ fun HomeScreen(
     onNavigateToJournal: () -> Unit,
     onNavigateToResources: () -> Unit,
     onNavigateToHistory: () -> Unit,
-    onNavigateToSettings: () -> Unit,
-    onNavigateToSettings = {
-    navController.navigate(Routes.SETTINGS)
-}
+    onNavigateToSettings: () -> Unit
 ) {
     val isMother = userType.equals("MOTHER", ignoreCase = true)
 
