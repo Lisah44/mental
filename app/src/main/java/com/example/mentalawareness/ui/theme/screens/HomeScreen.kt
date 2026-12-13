@@ -31,7 +31,11 @@ fun HomeScreen(
     onNavigateToMoodTracker: () -> Unit,
     onNavigateToJournal: () -> Unit,
     onNavigateToResources: () -> Unit,
-    onNavigateToHistory: () -> Unit
+    onNavigateToHistory: () -> Unit,
+    onNavigateToSettings: () -> Unit,
+    onNavigateToSettings = {
+    navController.navigate(Routes.SETTINGS)
+}
 ) {
     val isMother = userType.equals("MOTHER", ignoreCase = true)
 
@@ -64,13 +68,27 @@ fun HomeScreen(
                 )
             }
 
-            Surface(
-                shape = CircleShape,
-                color = Lavender.copy(alpha = 0.15f)
+                        Row(
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                Surface(
+                    shape = CircleShape,
+                    color = Lavender.copy(alpha = 0.15f)
+                ) {
+                    Text(
+                        text = if (isMother) "👩" else "🌸",
+                        modifier = Modifier.padding(12.dp),
+                        fontSize = 24.sp
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(10.dp))
+
                 Text(
-                    text = if (isMother) "👩" else "🌸",
-                    modifier = Modifier.padding(12.dp),
+                    text = "⚙️",
+                    modifier = Modifier
+                        .clickable { onNavigateToSettings() }
+                        .padding(10.dp),
                     fontSize = 24.sp
                 )
             }
@@ -341,7 +359,8 @@ fun HomeScreenPreview() {
             onNavigateToMoodTracker = {},
             onNavigateToJournal = {},
             onNavigateToResources = {},
-            onNavigateToHistory = {}
+            onNavigateToHistory = {},
+            onNavigateToSettings = {}
         )
     }
 }
