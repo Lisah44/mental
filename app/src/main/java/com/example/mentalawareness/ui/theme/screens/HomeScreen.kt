@@ -12,9 +12,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -58,6 +58,7 @@ fun HomeScreen(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 3.sp
                 )
+
                 Text(
                     text = "Your safe space 💜",
                     color = Color.Gray,
@@ -65,7 +66,7 @@ fun HomeScreen(
                 )
             }
 
-                        Row(
+            Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Surface(
@@ -84,7 +85,9 @@ fun HomeScreen(
                 Text(
                     text = "⚙️",
                     modifier = Modifier
-                        .clickable { onNavigateToSettings() }
+                        .clickable {
+                            onNavigateToSettings()
+                        }
                         .padding(10.dp),
                     fontSize = 24.sp
                 )
@@ -95,8 +98,10 @@ fun HomeScreen(
 
         // WELCOME SECTION
         Text(
-            text = if (isMother) "Welcome, Mama 💙"
-            else "Hey, beautiful soul 👋",
+            text = if (isMother)
+                "Welcome, Mama 💙"
+            else
+                "Hey, beautiful soul 👋",
             fontSize = 27.sp,
             fontWeight = FontWeight.Bold,
             color = Navy
@@ -116,7 +121,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(25.dp))
 
-        // MOOD CHECK-IN CARD
+        // DAILY MOOD CHECK-IN
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(24.dp),
@@ -176,7 +181,7 @@ fun HomeScreen(
                     shape = RoundedCornerShape(14.dp)
                 ) {
                     Text(
-                        text = "Check in now  →",
+                        text = "Check in now →",
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -185,7 +190,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(28.dp))
 
-        // FEATURE SECTION
+        // WELLNESS FEATURES
         Text(
             text = "Your Wellness Space",
             fontSize = 21.sp,
@@ -253,7 +258,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(25.dp))
 
-        // MOTIVATIONAL SECTION
+        // MOTIVATIONAL REMINDER
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
@@ -291,13 +296,14 @@ fun HomeScreen(
             modifier = Modifier.fillMaxWidth(),
             color = Color.Gray,
             fontSize = 11.sp,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+            textAlign = TextAlign.Center
         )
 
         Spacer(modifier = Modifier.height(15.dp))
     }
 }
 
+// REUSABLE FEATURE CARD
 @Composable
 fun FeatureCard(
     emoji: String,
@@ -347,6 +353,7 @@ fun FeatureCard(
     }
 }
 
+// PREVIEW
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun HomeScreenPreview() {
